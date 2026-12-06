@@ -76,5 +76,22 @@ document.getElementById('btn').onclick = e => {
   setTimeout(() => play(0), DATA[0][0] * 1000);
 };
 </script>
+<script>
+const v = document.createElement('video');
+v.id = 'bg';
+v.src = 'nen.mp4';
+v.loop = true;
+v.muted = true;
+v.autoplay = true;
+v.playsInline = true;
+document.getElementById('bg').replaceWith(v);
+v.play();
+
+document.getElementById('btn').addEventListener('click', () => {
+  v.muted = false;
+  v.currentTime = 0;
+  v.play();
+});
+</script>
 </body>
 </html>
